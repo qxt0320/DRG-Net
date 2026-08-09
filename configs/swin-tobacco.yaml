@@ -1,0 +1,40 @@
+data:
+  img_size: 384
+  dataset: tobacco
+  batch_size: 16
+  blur: 0.1
+parameters:
+  parts_ratio: 2
+  num_heads: 32
+  att_drop: 0.1
+  head_drop: 0.2
+  parts_drop: 0.4
+  fwp: True
+  pos: True
+  cross_layer: True
+  parts_base: 0.
+  use_wss: True
+  use_csa: True
+  use_crf: True
+  use_cam: True
+  wss_select_ratio: 0.5
+  loss_sel_weight: 0.5
+  loss_flat_weight: 0.5
+  use_gcn: True
+  fpn_size: 512
+  num_selects_list: [144, 72, 36, 18]
+  use_bpl: true
+  bpl_u: 0.2
+  bpl_beta: 0.7
+model:
+  type: swin
+  name: Swin Base
+  baseline_model: False
+  drop_path: 0.2
+  label_smooth: 0.1
+train:
+  lr: 8e-03
+  clip_grad: 10.
+  warmup_epochs: 5
+misc:
+  seed: 12345
