@@ -1,0 +1,113 @@
+============================     Data Settings      ============================
+dataset       tobacco                   batch_size    16                     
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+data_root     /data                     img_size      384                    
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+resize        512                       padding       0                      
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+no_crop       0                         autoaug       0                      
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+blur          0.1                       color         0.0                    
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+hue           0.0                       rotate        0                      
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+mixup         0.0                       cutmix        0.0                    
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+log_path      ./output/tobacco/Ours 03-30_12-48   
+============================    Hyper Parameters    ============================
+parts_ratio   2             num_heads     32            att_drop      0.1         
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+head_drop     0.2           parts_drop    0.4           fwp           1           
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+pos           1             parts_base    0.0           cross_layer   1           
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+use_wss       1             wss_select_ratio0.3           loss_sel_weight0.3         
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+loss_flat_weight0.3           
+============================   Training Settings    ============================
+start_epoch   0             epochs        50            warmup_epochs 5           
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+weight_decay  1e-08         clip_grad     10.0          checkpoint    1           
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+lr            0.00025       scheduler     cosine        optimizer     SGD         
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+freeze_backbone0             eps           1e-08         betas         0.9,0.999   
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+momentum      0.9           
+============================     Other Settings     ============================
+amp           1             output        ./output      exp_name      tobacco     
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+log_name      Ours          eval_every    1             seed          42          
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+eval_mode     0             throughput    0             fused_window  1             
+============================    Model Structure     ============================
+type          swin          name          Swin Base     baseline_model0           
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+pretrained    pretrained/Swin Base.pth  pre_version                 pre_suffix    .pth        
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+resume                      num_classes   11            drop_path     0.2         
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+dropout       0.0           label_smooth  0.1           parameters    126.560M      
+============================  Training Information  ============================
+Train samples 6134                      Test samples  2637                   
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Total Batch Size  16                    Load Time     3s                     
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Train Steps   22980                     Warm Epochs   5                         
+============================     Start Training     ============================
+Epoch  1 /50 : Accuracy 29.352    BA 29.352    BE   1    Loss 1.7631    TA 31.90
+Epoch  2 /50 : Accuracy 44.217    BA 44.217    BE   2    Loss 1.4686    TA 40.89
+Epoch  3 /50 : Accuracy 47.630    BA 47.630    BE   3    Loss 1.3025    TA 44.42
+Epoch  4 /50 : Accuracy 50.133    BA 50.133    BE   4    Loss 1.2303    TA 47.81
+Epoch  5 /50 : Accuracy 52.370    BA 52.370    BE   5    Loss 1.2097    TA 49.28
+Epoch  6 /50 : Accuracy 50.436    BA 52.370    BE   5    Loss 1.2326    TA 50.80
+Epoch  7 /50 : Accuracy 52.143    BA 52.370    BE   5    Loss 1.2142    TA 50.91
+Epoch  8 /50 : Accuracy 49.829    BA 52.370    BE   5    Loss 1.3444    TA 52.56
+Epoch  9 /50 : Accuracy 52.939    BA 52.939    BE   9    Loss 1.2192    TA 53.15
+Epoch 10 /50 : Accuracy 53.091    BA 53.091    BE  10    Loss 1.1860    TA 54.23
+Epoch 11 /50 : Accuracy 52.749    BA 53.091    BE  10    Loss 1.2102    TA 54.59
+Epoch 12 /50 : Accuracy 55.631    BA 55.631    BE  12    Loss 1.1329    TA 55.09
+Epoch 13 /50 : Accuracy 54.835    BA 55.631    BE  12    Loss 1.1610    TA 55.92
+Epoch 14 /50 : Accuracy 54.721    BA 55.631    BE  12    Loss 1.1466    TA 56.17
+Epoch 15 /50 : Accuracy 55.290    BA 55.631    BE  12    Loss 1.1348    TA 56.54
+Epoch 16 /50 : Accuracy 54.608    BA 55.631    BE  12    Loss 1.1391    TA 56.72
+Epoch 17 /50 : Accuracy 55.935    BA 55.935    BE  17    Loss 1.1343    TA 58.13
+Epoch 18 /50 : Accuracy 55.973    BA 55.973    BE  18    Loss 1.1082    TA 57.88
+Epoch 19 /50 : Accuracy 56.731    BA 56.731    BE  19    Loss 1.1464    TA 58.01
+Epoch 20 /50 : Accuracy 55.328    BA 56.731    BE  19    Loss 1.1523    TA 59.29
+Epoch 21 /50 : Accuracy 56.428    BA 56.731    BE  19    Loss 1.1275    TA 59.30
+Epoch 22 /50 : Accuracy 56.390    BA 56.731    BE  19    Loss 1.1559    TA 59.95
+Epoch 23 /50 : Accuracy 55.745    BA 56.731    BE  19    Loss 1.1861    TA 59.77
+Epoch 24 /50 : Accuracy 56.997    BA 56.997    BE  24    Loss 1.1167    TA 60.04
+Epoch 25 /50 : Accuracy 56.845    BA 56.997    BE  24    Loss 1.1224    TA 61.50
+Epoch 26 /50 : Accuracy 56.162    BA 56.997    BE  24    Loss 1.1189    TA 62.92
+Epoch 27 /50 : Accuracy 57.338    BA 57.338    BE  27    Loss 1.1140    TA 62.32
+Epoch 28 /50 : Accuracy 56.959    BA 57.338    BE  27    Loss 1.2006    TA 62.88
+Epoch 29 /50 : Accuracy 57.641    BA 57.641    BE  29    Loss 1.1356    TA 62.60
+Epoch 30 /50 : Accuracy 57.603    BA 57.641    BE  29    Loss 1.1420    TA 63.74
+Epoch 31 /50 : Accuracy 57.603    BA 57.641    BE  29    Loss 1.1493    TA 64.07
+Epoch 32 /50 : Accuracy 58.058    BA 58.058    BE  32    Loss 1.1394    TA 65.29
+Epoch 33 /50 : Accuracy 58.400    BA 58.400    BE  33    Loss 1.1268    TA 64.87
+Epoch 34 /50 : Accuracy 58.172    BA 58.400    BE  33    Loss 1.1239    TA 65.26
+Epoch 35 /50 : Accuracy 58.893    BA 58.893    BE  35    Loss 1.1167    TA 65.71
+Epoch 36 /50 : Accuracy 58.855    BA 58.893    BE  35    Loss 1.1293    TA 66.58
+Epoch 37 /50 : Accuracy 58.741    BA 58.893    BE  35    Loss 1.1568    TA 66.20
+Epoch 38 /50 : Accuracy 59.499    BA 59.499    BE  38    Loss 1.1403    TA 67.30
+Epoch 39 /50 : Accuracy 59.386    BA 59.499    BE  38    Loss 1.1369    TA 67.54
+Epoch 40 /50 : Accuracy 58.476    BA 59.499    BE  38    Loss 1.1463    TA 68.20
+Epoch 41 /50 : Accuracy 58.362    BA 59.499    BE  38    Loss 1.1779    TA 68.08
+Epoch 42 /50 : Accuracy 58.476    BA 59.499    BE  38    Loss 1.1863    TA 69.14
+Epoch 43 /50 : Accuracy 58.969    BA 59.499    BE  38    Loss 1.1801    TA 68.18
+Epoch 44 /50 : Accuracy 58.931    BA 59.499    BE  38    Loss 1.1713    TA 69.47
+Epoch 45 /50 : Accuracy 57.945    BA 59.499    BE  38    Loss 1.2277    TA 69.06
+Epoch 46 /50 : Accuracy 60.587    BA 60.587    BE  46    Loss 1.1757    TA 69.89
+Epoch 47 /50 : Accuracy 58.817    BA 60.587    BE  46    Loss 1.2224    TA 70.06
+Epoch 48 /50 : Accuracy 58.741    BA 60.587    BE  46    Loss 1.2100    TA 70.41
+Epoch 49 /50 : Accuracy 59.689    BA 60.587    BE  46    Loss 1.1803    TA 70.38
+Epoch 50 /50 : Accuracy 59.689    BA 60.587    BE  46    Loss 1.1803    TA 70.38
+============================    Finish Training     ============================
+Best Accuracy 60.587                    Best Epoch    46                     
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Training Time 372.72 min                Testing Time  169.48 min             
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+Syncthing Time    0.05 min              Total Time    542.25 min                

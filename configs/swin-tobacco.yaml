@@ -17,9 +17,9 @@ parameters:
   use_csa: True
   use_crf: True
   use_cam: True
-  wss_select_ratio: 0.5
-  loss_sel_weight: 0.5
-  loss_flat_weight: 0.5
+  wss_select_ratio: 0.3
+  loss_sel_weight: 0.3
+  loss_flat_weight: 0.3
   use_gcn: True
   fpn_size: 512
   num_selects_list: [144, 72, 36, 18]
