@@ -47,7 +47,7 @@ pretrained    pretrained/Swin Base.pth  pre_version                 pre_suffix  
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
 resume                      num_classes   11            drop_path     0.2         
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
-dropout       0.0           label_smooth  0.1           parameters    126.560M      
+dropout       0.0           label_smooth  0.1           parameters    95.3M      
 ============================  Training Information  ============================
 Train samples 6134                      Test samples  2637                   
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
